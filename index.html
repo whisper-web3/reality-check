@@ -7,22 +7,27 @@
 <meta name="description" content="Before you buy a Solana-ecosystem token, Reality Check pulls live CoinGecko data and shows the liquidity, volatility and all-time-high reality — with every figure sourced. Information, not financial advice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <div class="brand">🛑 REALITY CHECK</div>
-    <h1>Before you buy it,<br>hear what the hype won’t tell you.</h1>
-    <p class="sub">Reality Check pulls <strong>live CoinGecko data</strong> for a Solana-ecosystem token and produces a plain-language risk report: how thin the liquidity really is, how violently the price actually moves, and how far it sits from its all-time high. Every figure is shown with its source and timestamp.</p>
-    <p class="disclaimer">⚠️ Information only — <strong>not financial advice</strong>. This tool never trades, never connects a wallet, and never takes a deposit. It just shows you the numbers.</p>
+    <div class="brandrow">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>REALITY&nbsp;CHECK</div>
+      <div class="brand-meta">SOLANA TOKENS<br>LIVE DATA</div>
+    </div>
+    <h1><span class="h1-line h1-solid">REALITY</span><span class="h1-line h1-outline">CHECK<span class="h1-dot">.</span></span></h1>
+    <span class="sticker sticker-acid" aria-hidden="true">BEFORE YOU BUY IT</span>
+    <span class="sticker sticker-black" aria-hidden="true">HYPE &ne; DATA</span>
+    <p class="sub">Live <strong>CoinGecko + Solana</strong> numbers. Liquidity. Volatility. Distance from the all-time high. Sourced &amp; timestamped.</p>
+    <p class="disclaimer"><span class="warn-mark" aria-hidden="true">!</span><span>Information only — <strong>not financial advice</strong>. No wallet. No trades. No deposits.</span></p>
   </div>
 </header>
 
 <main class="wrap">
   <section class="picker card">
-    <h2>1 · Pick a token</h2>
+    <h2><span class="step-no">01</span> Pick a token</h2>
     <div class="presets" id="presets">
       <button data-id="solana" class="preset">SOL <span>Solana</span></button>
       <button data-id="jupiter-exchange-solana" class="preset">JUP <span>Jupiter</span></button>
@@ -43,7 +48,7 @@
   <section id="report" hidden></section>
 
   <section class="card how">
-    <h2>How the verdict is earned</h2>
+    <h2><span class="step-no">02</span> How the verdict is earned</h2>
     <ul>
       <li><strong>Liquidity</strong> — 24h traded volume ÷ market cap. ≥10% Deep · ≥3% Moderate · ≥1% Thin · &lt;1% Very thin. Thin markets mean a small sell can move the price — and your exit.</li>
       <li><strong>Volatility</strong> — the largest of: 24h high–low swing, |7d move|, |30d move|, 7d OHLC high–low range. &lt;5% Calm · &lt;15% Choppy · ≥15% Wild.</li>
@@ -56,7 +61,8 @@
 </main>
 
 <footer class="wrap foot">
-  <p>Reality Check — built for the Long Tail hackathon (Superteam Earn × CoinGecko), Trading &amp; Financial Markets track. Analysis only. DYOR.</p>
+  <p class="foot-big">DYOR.</p>
+  <p>Reality Check — built for the Long Tail hackathon (Superteam Earn × CoinGecko), Trading &amp; Financial Markets track. Analysis only.</p>
   <p class="attribution">Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
 </footer>
 
