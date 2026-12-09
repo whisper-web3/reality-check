@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reality Check — Pre-Trade Truth for Solana Tokens</title>
+<meta name="description" content="Before you buy a Solana-ecosystem token, Reality Check pulls live CoinGecko data and shows the liquidity, volatility and all-time-high reality — with every figure sourced. Information, not financial advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">🛑 REALITY CHECK</div>
+    <h1>Before you buy it,<br>hear what the hype won’t tell you.</h1>
+    <p class="sub">Reality Check pulls <strong>live CoinGecko data</strong> for a Solana-ecosystem token and produces a plain-language risk report: how thin the liquidity really is, how violently the price actually moves, and how far it sits from its all-time high. Every figure is shown with its source and timestamp.</p>
+    <p class="disclaimer">⚠️ Information only — <strong>not financial advice</strong>. This tool never trades, never connects a wallet, and never takes a deposit. It just shows you the numbers.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="picker card">
+    <h2>1 · Pick a token</h2>
+    <div class="presets" id="presets">
+      <button data-id="solana" class="preset">SOL <span>Solana</span></button>
+      <button data-id="jupiter-exchange-solana" class="preset">JUP <span>Jupiter</span></button>
+      <button data-id="bonk" class="preset">BONK <span>Bonk</span></button>
+      <button data-id="pyth-network" class="preset">PYTH <span>Pyth Network</span></button>
+    </div>
+    <div class="custom">
+      <label for="coinId">…or any CoinGecko coin id</label>
+      <div class="row">
+        <input id="coinId" type="text" placeholder="e.g. raydium, marinade-staked-sol" autocomplete="off" spellcheck="false">
+        <button id="goBtn" class="go">Run the check →</button>
+      </div>
+      <p class="hint">Coin ids are the lowercase names in CoinGecko URLs: coingecko.com/en/coins/<em>raydium</em>.</p>
+    </div>
+  </section>
+
+  <section id="status" class="status" hidden></section>
+  <section id="report" hidden></section>
+
+  <section class="card how">
+    <h2>How the verdict is earned</h2>
+    <ul>
+      <li><strong>Liquidity</strong> — 24h traded volume ÷ market cap. ≥10% Deep · ≥3% Moderate · ≥1% Thin · &lt;1% Very thin. Thin markets mean a small sell can move the price — and your exit.</li>
+      <li><strong>Volatility</strong> — the largest of: 24h high–low swing, |7d move|, |30d move|, 7d OHLC high–low range. &lt;5% Calm · &lt;15% Choppy · ≥15% Wild.</li>
+      <li><strong>All-time high</strong> — distance below the ATH. ≥80% below adds a caution point; near the ATH, the report says so plainly.</li>
+      <li><strong>Verdict</strong> — points add up: 0–1 <em>Calm</em> · 2–3 <em>Choppy</em> · 4+ <em>Wild west</em>. The full arithmetic lives in <code>risk.js</code>, open for anyone to audit.</li>
+      <li><strong>Onchain supply</strong> — for SOL, JUP, BONK and PYTH the report also reads the token’s supply live from <strong>Solana mainnet</strong> (JSON-RPC <code>getTokenSupply</code> / <code>getSupply</code>), with the slot it was read at. If Solana RPC is unreachable, the report says so and the CoinGecko figures still stand.</li>
+    </ul>
+    <p class="src">Data: CoinGecko public API — <code>GET /coins/markets</code> and <code>GET /coins/{id}/ohlc</code>. No API key, no account, no tracking. If the API rate-limits or a coin id doesn’t exist, this page says so instead of guessing.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Reality Check — built for the Long Tail hackathon (Superteam Earn × CoinGecko), Trading &amp; Financial Markets track. Analysis only. DYOR.</p>
+  <p class="attribution">Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
+</footer>
+
+<script src="risk.js"></script>
+<script src="solana.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
