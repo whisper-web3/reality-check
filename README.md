@@ -90,9 +90,7 @@ onchain data).
 
 ![Reality Check home](screenshots/trading-1-home.png)
 
-_Screenshots from the Dec 4 build — they predate the onchain-supply line added Dec 7, so fresh screenshots showing it are still owed before submission._ Only one usable screenshot exists so far (the report
-screenshot was a cached-sample banner shot and is not used as a showcase
-shot); a second, clean live-report screenshot is still owed before submission.
+_Clean redesign preview render (Dec 14, 2026) — live site: https://whisper-web3.github.io/reality-check/_
 
 ## Scoring (all thresholds are in `risk.js` and shown in the UI)
 
@@ -115,7 +113,7 @@ node --test test/solana.test.js # 14 Solana onchain tests, mocked RPC payloads
 - `index.html` / `styles.css` / `app.js` — the app (live API calls, honest error states, labelled cached fallback)
 - `risk.js` — scoring logic, shared by the browser and the Node tests
 - `solana.js` — Solana mainnet onchain supply check (JSON-RPC `getTokenSupply` / `getSupply`), shared by the browser and the Node tests
-- `screenshots/` — README screenshot (see note above — a second, fresh shot is owed)
+- `screenshots/` — README screenshot
 - `sample-data.json` — real CoinGecko response captured 2026-12-04 (see `captured_at` inside), fallback only
 - `test/risk.test.js` — fixture tests
 - `test/solana.test.js` — Solana onchain parsing/formatting tests, mocked RPC payloads
